@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafe — Mazali Taomlar & Yaxshi Kayfiyat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & ASOS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #faf7f2;
+            --surface: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #6b6b6b;
+            --accent: #c87941;
+            --accent-dark: #a85e2a;
+            --border: #e8e2d9;
+            --radius: 16px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 247, 242, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav a {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: color 0.25s;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--text);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.2s;
+        }
+
+        .header-cta:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+        }
+
+        .burger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(20, 15, 10, 0.82) 0%,
+                rgba(20, 15, 10, 0.55) 60%,
+                rgba(20, 15, 10, 0.35) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 640px;
+            padding: 80px 0;
+            color: #fff;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 100px;
+            margin-bottom: 24px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: #f0c27f;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 480px;
+            margin-bottom: 36px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 30px;
+            border-radius: 100px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(200, 121, 65, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        /* ===== SECTION UMUMIY ===== */
+        section {
+            padding: 96px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 56px;
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 14px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* ===== BIZ HAQIMIZDA ===== */
+        .about {
+            background: var(--surface);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.04);
+        }
+
+        .about-text h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            margin-bottom: 18px;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 32px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* ===== MENYU ===== */
+        .menu {
+            background: var(--bg);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .menu-tab {
+            padding: 10px 24px;
+            border-radius: 100px;
+            border: 1.5px solid var(--border);
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .menu-tab:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .menu-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .menu-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-card-img {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.06);
+        }
+
+        .menu-card-body {
+            padding: 20px 22px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card-body h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .menu-card-body p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .menu-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .menu-price small {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+
+        /* ===== GALEREYA ===== */
+        .gallery {
+            background: var(--surface);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 1;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* ===== ALOQA / BUYURTMA ===== */
+        .contact {
+            background: var(--bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            margin-bottom: 16px;
+        }
+
+        .contact-info > p {
+            color: var(--text-light);
+            margin-bottom: 32px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 22px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(200, 121, 65, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: 0.92rem;
+            margin-bottom: 2px;
+        }
+
+        .contact-item span {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .order-form {
+            background: var(--surface);
+            padding: 36px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .order-form h3 {
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            background: var(--bg);
+            color: var(--text);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(200, 121, 65, 0.12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.2s;
+        }
+
+        .form-submit:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+        }
+
+        .form-message {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #fdecea;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1f1a16;
+            color: rgba(255, 255, 255, 0.65);
+            padding: 64px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand .logo {
+            color: #fff;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            max-width: 320px;
+            line-height: 1.7;
+        }
+
+        .footer-col h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            font-size: 0.9rem;
+            transition: color 0.25s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.82rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav {
+                position: fixed;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+                transform: translateY(-120%);
+                transition: transform 0.3s;
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav.open {
+                transform: translateY(0);
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .header-cta {
+                display: none;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .hero-content {
+                padding: 60px 0;
+            }
+
+            section {
+                padding: 64px 0;
+            }
+
+            .about-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-form {
+                padding: 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">Ka<span>fe</span></a>
+
+            <ul class="nav" id="nav">
+                <li><a href="#about">Biz haqimizda</a></li>
+                <li><a href="#menu">Menyu</a></li>
+                <li><a href="#gallery">Galereya</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+
+            <button class="header-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                Buyurtma berish
+            </button>
+
+            <button class="burger" id="burger" aria-label="Menyu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1920&q=80&auto=format&fit=crop" alt="Kafe ichki ko'rinishi">
+        </div>
+        <div class="container hero-content">
+            <span class="hero-badge">Toshkent, O'zbekiston</span>
+            <h1>Mazali taomlar,<br><em>yaxshi kayfiyat</em></h1>
+            <p>Har kuni yangi tayyorlangan taomlar, aromatic qahva va iliq muhit. Bizning kafeda o'zingizni uydagidek his qilasiz.</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+                    Menyuni ko'rish
+                </button>
+                <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                    Joy band qilish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BIZ HAQIMIZDA ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.pexels.com/photos/34244676/pexels-photo-34244676.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kafe ichki ko'rinishi">
+                </div>
+                <div class="about-text">
+                    <span class="section-label">Biz haqimizda</span>
+                    <h2>Har bir tafsilotda mehr bor</h2>
+                    <p>Kafemiz 2018-yildan beri Toshkent aholisi va mehmonlarini mazali taomlar bilan xizmat qilib kelmoqda. Bizning oshpazlarimiz har kuni yangi mahsulotlardan foydalanib, siz uchun eng mazali taomlarni tayyorlashadi.</p>
+                    <p>Bizning maqsadimiz — sizga nafaqat mazali taom, balki iliq muhit va unutilmas xotiralar taqdim etish.</p>
+                    <div class="about-stats">
+                        <div>
+                            <span class="stat-number">6+</span>
+                            <span class="stat-label">Yillik tajriba</span>
+                        </div>
+                        <div>
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Menyu taomlari</span>
+                        </div>
+                        <div>
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">Xursand mijozlar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MENYU ===== -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Menyu</span>
+                <h2>Bizning taomlarimiz</h2>
+                <p>Har kuni yangi tayyorlangan, mazali va to'yimli taomlar</p>
+            </div>
+
+            <div class="menu-tabs" id="menuTabs">
+                <button class="menu-tab active" data-category="all">Barchasi</button>
+                <button class="menu-tab" data-category="salatlar">Salatlar</button>
+                <button class="menu-tab" data-category="milliy">Milliy taomlar</button>
+                <button class="menu-tab" data-category="gazaklar">Gazaklar</button>
+                <button class="menu-tab" data-category="shirinliklar">Shirinliklar</button>
+                <button class="menu-tab" data-category="ichimliklar">Ichimliklar</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Salatlar -->
+                <div class="menu-card" data-category="salatlar">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80&auto=format&fit=crop" alt="Achichuk salati">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Achichuk salati</h3>
+                        <p>Yangi pomidor, piyoz va ko'k tuz bilan tayyorlangan an'anaviy salat.</p>
+                        <span class="menu-price">55 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="salatlar">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80&auto=format&fit=crop" alt="Bahor salati">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Bahor salati</h3>
+                        <p>Bodring, pomidor, ko'katlar va zaytun moyi bilan yangi salat.</p>
+                        <span class="menu-price">49 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <!-- Milliy taomlar -->
+                <div class="menu-card" data-category="milliy">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=80&auto=format&fit=crop" alt="Osh">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Osh (Palov)</h3>
+                        <p>An'anaviy usulda tayyorlangan, qo'y go'shti va sabzi bilan.</p>
+                        <span class="menu-price">99 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="milliy">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80&auto=format&fit=crop" alt="Shashlik">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Shashlik</h3>
+                        <p>Ko'mirda pishirilgan, yumshoq va mazali go'sht.</p>
+                        <span class="menu-price">120 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="milliy">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80&auto=format&fit=crop" alt="Somsa">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Tandir somsa</h3>
+                        <p>Tandirda pishirilgan, go'shtli va mazali somsa.</p>
+                        <span class="menu-price">15 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <!-- Gazaklar -->
+                <div class="menu-card" data-category="gazaklar">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80&auto=format&fit=crop" alt="Kartoshka fri">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Kartoshka fri</h3>
+                        <p>Tilim-tilim qilib kesilgan, qarsildoq kartoshka.</p>
+                        <span class="menu-price">39 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="gazaklar">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=600&q=80&auto=format&fit=crop" alt="Falafel">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Falafel</h3>
+                        <p>Noxatdan tayyorlangan, vegetarian gazak.</p>
+                        <span class="menu-price">45 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <!-- Shirinliklar -->
+                <div class="menu-card" data-category="shirinliklar">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80&auto=format&fit=crop" alt="Chizkeyk">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Chizkeyk</h3>
+                        <p>Yumshoq, kremli va mazali Nyu-York uslubidagi chizkeyk.</p>
+                        <span class="menu-price">45 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="shirinliklar">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80&auto=format&fit=crop" alt="Kruassan">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Kruassan</h3>
+                        <p>Fransuz uslubida tayyorlangan, sariyog'li va qarsildoq.</p>
+                        <span class="menu-price">25 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <!-- Ichimliklar -->
+                <div class="menu-card" data-category="ichimliklar">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80&auto=format&fit=crop" alt="Qahva">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Americano</h3>
+                        <p>Espresso va issiq suvdan tayyorlangan klassik qahva.</p>
+                        <span class="menu-price">28 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="ichimliklar">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80&auto=format&fit=crop" alt="Latte">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Latte</h3>
+                        <p>Espresso va bug'langan sut bilan tayyorlangan yumshoq qahva.</p>
+                        <span class="menu-price">35 000 <small>so'm</small></span>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="ichimliklar">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80&auto=format&fit=crop" alt="Ko'k choy">
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Ko'k choy</h3>
+                        <p>An'anaviy o'zbek ko'k choyi, choynakda tortiladi.</p>
+                        <span class="menu-price">12 000 <small>so'm</small></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALEREYA ===== -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Galereya</span>
+                <h2>Kafemizdan lahzalar</h2>
+                <p>Ichki muhit, taomlar va mehr</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/40488486/pexels-photo-40488486.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kafe ichki ko'rinishi">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80&auto=format&fit=crop" alt="Qahva tayyorlash">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop" alt="Restoran muhiti">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80&auto=format&fit=crop" alt="Pitsa">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&q=80&auto=format&fit=crop" alt="Taom">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80&auto=format&fit=crop" alt="Taomlar to'plami">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ALOQA / BUYURTMA ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-label">Aloqa</span>
+                    <h2>Biz bilan bog'laning</h2>
+                    <p>Joy band qilish yoki buyurtma berish uchun quyidagi ma'lumotlardan foydalaning.</p>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Manzil</strong>
+                            <span>Toshkent sh., Amir Temur ko'chasi, 15-uy</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Telefon</strong>
+                            <span>+998 90 123 45 67</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <strong>Ish vaqti</strong>
+                            <span>Har kuni: 09:00 — 23:00</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong>
+                            <span>info@kafe.uz</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-form">
+                    <h3>Buyurtma berish</h3>
+                    <form id="orderForm">
+                        <div class="form-group">
+                            <label for="name">Ismingiz</label>
+                            <input type="text" id="name" placeholder="Ismingizni kiriting" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Telefon raqamingiz</label>
+                            <input type="tel" id="phone" placeholder="+998 90 123 45 67" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guests">Mehmonlar soni</label>
+                            <select id="guests">
+                                <option value="1">1 kishi</option>
+                                <option value="2" selected>2 kishi</option>
+                                <option value="3">3 kishi</option>
+                                <option value="4">4 kishi</option>
+                                <option value="5+">5+ kishi</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Buyurtma tafsilotlari</label>
+                            <textarea id="message" placeholder="Masalan: 19:00 ga 2 kishilik joy band qilmoqchiman..."></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit">Yuborish</button>
+                        <div class="form-message" id="formMessage"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Ka<span style="color: var(--accent);">fe</span></a>
+                    <p>Mazali taomlar, aromatic qahva va iliq muhit. Bizning kafeda o'zingizni uydagidek his qilasiz.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Sahifalar</h4>
+                    <ul>
+                        <li><a href="#about">Biz haqimizda</a></li>
+                        <li><a href="#menu">Menyu</a></li>
+                        <li><a href="#gallery">Galereya</a></li>
+                        <li><a href="#contact">Aloqa</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Aloqa</h4>
+                    <ul>
+                        <li><a href="tel:+998901234567">+998 90 123 45 67</a></li>
+                        <li><a href="mailto:info@kafe.uz">info@kafe.uz</a></li>
+                        <li><a href="#">Toshkent, Amir Temur 15</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Kafe. Barcha huquqlar himoyalangan.</span>
+                <span>Toshkent, O'zbekiston</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== MOBIL MENYU =====
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('open');
+        });
+
+        // Nav link bosilganda mobil menyuni yopish
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('open');
+            });
+        });
+
+        // ===== MENYU KATEGORIYALARI =====
+        const tabs = document.querySelectorAll('.menu-tab');
+        const cards = document.querySelectorAll('.menu-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Active klassini almashtirish
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const category = tab.dataset.category;
+
+                cards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ===== BUYURTMA FORMASI =====
+        const form = document.getElementById('orderForm');
+        const formMessage = document.getElementById('formMessage');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Oddiy validatsiya
+            if (name.length < 2) {
+                formMessage.textContent = 'Iltimos, ismingizni to\'liq kiriting.';
+                formMessage.className = 'form-message error';
+                return;
+            }
+
+            if (phone.length < 7) {
+                formMessage.textContent = 'Iltimos, to\'g\'ri telefon raqam kiriting.';
+                formMessage.className = 'form-message error';
+                return;
+            }
+
+            // Muvaffaqiyatli yuborish (demo)
+            formMessage.textContent = `Rahmat, ${name}! Buyurtmangiz qabul qilindi. Tez orada siz bilan bog'lanamiz.`;
+            formMessage.className = 'form-message success';
+
+            // Formani tozalash
+            form.reset();
+
+            // 5 soniyadan keyin xabarni yashirish
+            setTimeout(() => {
+                formMessage.className = 'form-message';
+                formMessage.textContent = '';
+            }, 6000);
+        });
+
+        // ===== SCROLL ANIMATSIYASI (oddiy) =====
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-card, .gallery-item, .about-grid, .contact-grid').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
